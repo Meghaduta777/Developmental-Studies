@@ -12,7 +12,7 @@
         font-family: Georgia, serif;
         overflow: hidden;
     }
-    #map { position: fixed; inset: 0; }
+    #map { position: fixed; inset: 0; background: #E8DCC4; isolation: isolate; overflow: hidden; }
     #lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #lines line { stroke: #45382C; stroke-width: 1.6; }
     .circle {
@@ -39,7 +39,7 @@
     #topic2 { background: #D1A48E; left: 76%; top: 24%; }
     #topic3 { background: #9CAAB5; left: 24%; top: 76%; }
     #topic4 { background: #D2B578; left: 76%; top: 76%; }
-    .topic { --diameter: 160px; }
+    .topic { --diameter: 160px; will-change: transform; backface-visibility: hidden; }
     #centre { --diameter: 200px; }
     #disclaimer { position: fixed; bottom: 20px; right: 24px; color: inherit; z-index: 3; font-size: 16px; }
 </style>
@@ -71,8 +71,8 @@
 
     function draw() {
         for (const n of nodes) {
-            n.el.style.left = n.x + 'px';
-            n.el.style.top = n.y + 'px';
+            // Move on the compositor instead of changing layout each frame.
+            n.el.style.transform = `translate3d(${n.x - radius}px, ${n.y - radius}px, 0)`;
             n.line.setAttribute('x1', cx);
             n.line.setAttribute('y1', cy);
             n.line.setAttribute('x2', n.x);
@@ -88,6 +88,8 @@
         rest = Math.min(width * 0.32, height * 0.34);
         for (const n of nodes) {
             n.el.style.setProperty('--diameter', 2 * radius + 'px');
+            n.el.style.left = '0';
+            n.el.style.top = '0';
             n.x = cx + Math.cos(n.angle) * rest;
             n.y = cy + Math.sin(n.angle) * rest;
             n.vx = 0; n.vy = 0;
