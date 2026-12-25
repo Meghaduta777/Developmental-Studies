@@ -39,7 +39,17 @@
     #topic2 { background: #D1A48E; left: 76%; top: 24%; }
     #topic3 { background: #9CAAB5; left: 24%; top: 76%; }
     #topic4 { background: #D2B578; left: 76%; top: 76%; }
-    .topic { --diameter: 160px; will-change: transform; backface-visibility: hidden; }
+    .topic {
+        --diameter: 160px;
+        will-change: transform;
+        backface-visibility: hidden;
+        padding: 0;
+        font-size: calc(var(--diameter) * 0.098);
+        line-height: 1.16;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+    .topic span { white-space: nowrap; }
     #centre { --diameter: 200px; }
     #disclaimer { position: fixed; bottom: 20px; right: 24px; color: inherit; z-index: 3; font-size: 16px; }
 </style>
@@ -53,10 +63,26 @@
         <line x1="50%" y1="50%" x2="76%" y2="76%" />
     </svg>
     <a class="circle" id="centre" href="justification.html">Justification<small>&amp; About Me</small></a>
-    <a class="circle topic" id="topic1" href="topic1.html">Topic 1</a>
-    <a class="circle topic" id="topic2" href="topic2.html">Topic 2</a>
-    <a class="circle topic" id="topic3" href="topic3.html">Topic 3</a>
-    <a class="circle topic" id="topic4" href="topic4.html">Topic 4</a>
+    <a class="circle topic" id="topic1" href="topic1.html">
+        <span>Indian Global</span>
+        <span>Emigration and</span>
+        <span>My Family’s</span>
+        <span>Connection</span>
+    </a>
+    <a class="circle topic" id="topic2" href="topic2.html">
+        <span>Remote Sensing</span>
+        <span>and Development</span>
+    </a>
+    <a class="circle topic" id="topic3" href="topic3.html">
+        <span>Mapping</span>
+        <span>Healthcare</span>
+        <span>Availability</span>
+        <span>in Mumbai</span>
+    </a>
+    <a class="circle topic" id="topic4" href="topic4.html">
+        <span>Mapping</span>
+        <span>My Home</span>
+    </a>
 </main>
 <a id="disclaimer" href="disclaimer.html">AI Disclaimer</a>
 <script>
